@@ -1,0 +1,31 @@
+# =====================================================================
+# Render deployment blueprint for the FastAPI backend.
+#
+# Render reads this file automatically when you create a "Blueprint"
+# from your repo. It builds the backend and starts it on the port Render
+# provides via the $PORT environment variable.
+#
+# NOTE: This deploys ONLY the backend API. The Streamlit frontend is
+# deployed separately on Streamlit Community Cloud.
+# =====================================================================
+services:
+  - type: web
+    name: ai-code-reviewer-api
+    runtime: python
+    plan: free
+    # Install dependencies.
+    buildCommand: "pip install -r requirements.txt"
+    # Bind to 0.0.0.0 and Render's dynamic $PORT (required by Render).
+    startCommand: "uvicorn backend.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      # Set these in the Render dashboard (do NOT hardcode secrets here).
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-2.5-flash
+      - key: LLM_API_KEY
+        sync: false        # Marked secret — you enter it in the dashboard.
+      - key: LLM_MAX_TOKENS
+        value: "8000"
+      - key: LLM_TEMPERATURE
+        value: "0.2"

@@ -1,0 +1,46 @@
+# ======================================================================
+# AI Code Reviewer — Python dependencies
+# Install with:  pip install -r requirements.txt
+# ======================================================================
+
+# ---- Web frameworks -------------------------------------------------
+streamlit==1.39.0          # Frontend UI
+fastapi==0.115.0           # Backend REST API
+uvicorn[standard]==0.31.0  # ASGI server that runs FastAPI
+
+# ---- LLM client -----------------------------------------------------
+openai==1.51.0             # OpenAI-compatible client (works with Gemini/OpenRouter too)
+python-dotenv==1.0.1       # Loads variables from the .env file
+
+# ---- Data validation & models --------------------------------------
+pydantic==2.9.2            # Request/response schemas
+pydantic-settings==2.5.2   # Typed settings loaded from environment
+
+# ---- HTTP client (frontend -> backend) ------------------------------
+requests==2.32.3
+
+# ---- Static analysis (Python) ---------------------------------------
+pylint==3.3.1              # Linting / error detection
+flake8==7.1.1              # Style (PEP8) checks
+radon==6.0.1               # Complexity & maintainability metrics
+bandit==1.7.10             # Security issue scanning
+
+# ---- Language detection & highlighting ------------------------------
+pygments==2.18.0           # Syntax highlighting + language guessing
+
+# ---- Reporting ------------------------------------------------------
+fpdf2==2.7.9               # PDF export (pure Python, no system deps)
+
+# ---- Charts ---------------------------------------------------------
+pandas==2.2.3              # Tabular data for the dashboard
+plotly==5.24.1             # Interactive charts in Streamlit
+
+# ---- Testing --------------------------------------------------------
+pytest==8.3.3
+
+# NOTE:
+#   ESLint (JavaScript) and cppcheck (C/C++) are OPTIONAL external tools.
+#   If present on your system PATH the app uses them automatically;
+#   if not, the app silently skips them. Install separately if desired:
+#     npm install -g eslint
+#     sudo apt-get install cppcheck      (Debian/Ubuntu)
